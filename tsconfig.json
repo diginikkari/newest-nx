@@ -14,6 +14,27 @@
     },
     {
       "path": "./libs/ui"
+    },
+    {
+      "path": "./libs/buildable"
+    },
+    {
+      "path": "./libs/reacct-buildable"
+    },
+    {
+      "path": "./libs/non-buildable"
+    },
+    {
+      "path": "./apps/react-app-e2e"
+    },
+    {
+      "path": "./apps/react-app"
+    },
+    {
+      "path": "./apps/node-app"
+    },
+    {
+      "path": "./apps/api"
     }
   ],
   "ts-node": {

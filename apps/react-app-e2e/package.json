@@ -1,0 +1,10 @@
+{
+  "name": "@newest-nx/react-app-e2e",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "implicitDependencies": [
+      "@newest-nx/react-app"
+    ]
+  }
+}

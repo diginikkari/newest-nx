@@ -29,7 +29,7 @@
           "watchDepsName": "watch-deps"
         }
       },
-      "exclude": ["libs/utils/*"]
+      "exclude": ["libs/utils/*", "libs/non-buildable/*"]
     },
     {
       "plugin": "@nx/react/router-plugin",
@@ -70,7 +70,7 @@
     },
     {
       "plugin": "@nx/js/typescript",
-      "include": ["libs/utils/*"],
+      "include": ["libs/utils/*", "libs/non-buildable/*"],
       "options": {
         "typecheck": {
           "targetName": "typecheck"
@@ -87,11 +87,34 @@
         "buildDepsTargetName": "build-deps",
         "watchDepsTargetName": "watch-deps"
       }
+    },
+    {
+      "plugin": "@nx/vitest",
+      "options": {
+        "testTargetName": "vitest:test",
+        "ciTargetName": "test-ci"
+      }
+    },
+    {
+      "plugin": "@nx/docker",
+      "options": {
+        "buildTarget": {
+          "name": "docker:build"
+        },
+        "runTarget": {
+          "name": "docker:run"
+        }
+      }
     }
   ],
   "targetDefaults": {
     "test": {
       "dependsOn": ["^build"]
+    },
+    "@nx/esbuild:esbuild": {
+      "cache": true,
+      "dependsOn": ["^build"],
+      "inputs": ["production", "^production"]
     }
   },
   "generators": {
